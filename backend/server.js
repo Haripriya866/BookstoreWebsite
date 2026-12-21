@@ -6,17 +6,27 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
 const app = express();
-app.use(
-  cors({
-    origin: "https://bookstore-website-frontend.vercel.app",
-    methods: ["POST", "GET", "PUT", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type"],
-    credentials: true,
-    optionsSuccessStatus: 200,
-  })
-);
+// app.use(
+//   cors({
+//     origin: "https://bookstore-website-frontend.vercel.app",
+//     methods: ["POST", "GET", "PUT", "DELETE", "OPTIONS"],
+//     allowedHeaders: ["Content-Type"],
+//     credentials: true,
+//     optionsSuccessStatus: 200,
+//   })
+// );
 
-app.options("*", cors()); // Enable CORS for all routes
+const corsOptions = {
+  origin: "https://bookstore-website-frontend.vercel.app",
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: true,
+};
+
+app.use(cors(corsOptions));
+app.options("*", cors(corsOptions));
+
+// app.options("*", cors()); // Enable CORS for all routes
 
 app.use(express.json());
 const path = require("path");
@@ -128,7 +138,8 @@ app.post("/login", async (request, response) => {
     const isPasswordMatched = await bcrypt.compare(password, dbUser.password);
     if (isPasswordMatched === true) {
       const payload = {
-        username: username,
+        // username: username,
+        request.name = payload.username,
       };
       const jwtToken = jwt.sign(payload, "MY_SECRET_KEY");
       response.status(200).json({ jwtToken });
