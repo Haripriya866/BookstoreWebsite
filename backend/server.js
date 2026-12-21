@@ -155,7 +155,7 @@ const JWT_SECRET = process.env.JWT_SECRET || "MY_SECRET_KEY";
 const app = express();
 
 const corsOptions = {
-  origin: "https://bookstore-website-frontend.vercel.app",
+  origin: "https://bookstore-website-frontend.vercel.app/login",
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
   credentials: true,
