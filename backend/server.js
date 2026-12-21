@@ -12,7 +12,7 @@ app.use(
     methods: ["POST", "GET", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type"],
     credentials: true,
-    // optionsSuccessStatus: 200,
+    optionsSuccessStatus: 200,
   })
 );
 
