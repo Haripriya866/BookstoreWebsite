@@ -67,10 +67,11 @@ const authenticateToken = (request, response, next) => {
       if (error) {
         response.status(401);
         response.send("Invalid JWT Token");
-      } else {
-        request.name = payload.name;
+      } 
+      // else {
+        request.name = payload.username;
         next();
-      }
+      // }
     });
   }
 };
@@ -138,8 +139,7 @@ app.post("/login", async (request, response) => {
     const isPasswordMatched = await bcrypt.compare(password, dbUser.password);
     if (isPasswordMatched === true) {
       const payload = {
-        // username: username,
-        request.name = payload.username,
+        username: username,
       };
       const jwtToken = jwt.sign(payload, "MY_SECRET_KEY");
       response.status(200).json({ jwtToken });
